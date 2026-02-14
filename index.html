@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Lector: ¿El último invento de la humanidad?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { --teal: #2dd4bf; --blue: #3b82f6; --purple: #a855f7; }
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f1f5f9; }
+        h1, h2, h3, .font-lexend { font-family: 'Lexend', sans-serif; }
+        .glass { background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .gradient-text { background: linear-gradient(90deg, #2dd4bf, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .content-card { background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255, 255, 255, 0.05); padding: 2.5rem; border-radius: 1.5rem; line-height: 1.8; margin-bottom: 2rem; }
+        .debate-box { border-left: 4px solid var(--teal); background: rgba(45, 212, 191, 0.05); padding: 2rem; margin-top: 2.5rem; border-radius: 0 1.5rem 1.5rem 0; }
+        input[type="number"] { background: #1e293b; border: 1px solid #334155; border-radius: 0.75rem; padding: 0.75rem; width: 5rem; text-align: center; color: white; font-size: 1.25rem; font-weight: bold; }
+        .nav-btn { cursor: pointer; padding: 0.5rem 1rem; font-weight: 500; font-size: 0.9rem; border: none; background: none; color: inherit; }
+        .nav-btn:hover { color: var(--teal); }
+        
+        .screen { display: none; }
+        .screen.active { display: block; }
+        
+        .video-btn { background: linear-gradient(135deg, #0d9488, #0f766e); display: inline-block; text-decoration: none; padding: 1rem 2.5rem; border-radius: 0.75rem; color: white; font-weight: bold; text-transform: uppercase; }
+        .text-literal { color: #e2e8f0; margin-bottom: 1.5rem; text-align: justify; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Navegación -->
+    <nav class="p-4 border-b border-white/10 glass sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <button onclick="showScreen('menu')" class="text-xl font-bold font-lexend gradient-text tracking-tighter uppercase cursor-pointer bg-transparent border-none">PLAN LECTOR IA</button>
+            <div class="hidden md:flex space-x-2">
+                <button onclick="showScreen('sesion1')" class="nav-btn">SESIÓN 1</button>
+                <button onclick="showScreen('sesion2')" class="nav-btn">SESIÓN 2</button>
+                <button onclick="showScreen('sesion3')" class="nav-btn">SESIÓN 3</button>
+            </div>
+            <button onclick="toggleFullScreen()" class="p-2 text-slate-400 hover:text-white transition cursor-pointer bg-transparent border-none">
+                <i class="fa-solid fa-expand text-lg"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MENÚ PRINCIPAL -->
+    <div id="menu" class="screen active max-w-6xl mx-auto p-8 py-20 text-center">
+        <h1 class="text-5xl md:text-8xl font-bold mb-8 font-lexend uppercase tracking-tighter leading-none">¿EL ÚLTIMO INVENTO DE LA <span class="gradient-text">HUMANIDAD?</span></h1>
+        <p class="text-xl md:text-2xl text-slate-400 mb-16 max-w-3xl mx-auto font-light italic leading-relaxed">"La inteligencia no implica bondad. Quizá el sentido de su existencia sea simplemente el conocimiento puro o la estética matemática."</p>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div onclick="showScreen('sesion1')" class="group glass p-10 rounded-3xl cursor-pointer hover:bg-teal-500/5">
+                <div class="text-teal-400 text-5xl mb-6"><i class="fa-solid fa-chess-knight"></i></div>
+                <h3 class="text-2xl font-bold mb-2">SESIÓN 1</h3>
+                <p class="text-slate-400 text-sm uppercase tracking-widest font-semibold">El Tablero de Midas</p>
+            </div>
+            <div onclick="showScreen('sesion2')" class="group glass p-10 rounded-3xl cursor-pointer hover:bg-blue-500/5">
+                <div class="text-blue-400 text-5xl mb-6"><i class="fa-solid fa-code-branch"></i></div>
+                <h3 class="text-2xl font-bold mb-2">SESIÓN 2</h3>
+                <p class="text-slate-400 text-sm uppercase tracking-widest font-semibold">La Rebelión de la Lógica</p>
+            </div>
+            <div onclick="showScreen('sesion3')" class="group glass p-10 rounded-3xl cursor-pointer hover:bg-purple-500/5">
+                <div class="text-purple-400 text-5xl mb-6"><i class="fa-solid fa-microchip"></i></div>
+                <h3 class="text-2xl font-bold mb-2">SESIÓN 3</h3>
+                <p class="text-slate-400 text-sm uppercase tracking-widest font-semibold">El Hormiguero de Dios</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SESIÓN 1 -->
+    <div id="sesion1" class="screen max-w-4xl mx-auto p-6 md:p-8 pb-24">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12 glass p-8 rounded-3xl border-teal-500/30">
+            <div>
+                <span class="block text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-2">Configuración de Clase</span>
+                <select id="sel1" onchange="updateClase(this.value)" class="bg-slate-800 border border-slate-700 text-white rounded-xl p-4 w-full md:w-64 outline-none cursor-pointer font-bold">
+                    <option value="1ºA">1ºA</option><option value="1ºB">1ºB</option><option value="1ºC">1ºC</option>
+                    <option value="2ºA">2ºA</option><option value="2ºB">2ºB</option><option value="desdoble 2º">desdoble 2º</option>
+                    <option value="3ºA">3ºA</option><option value="3ºB">3ºB</option><option value="3º Diver">3º Diver</option>
+                    <option value="4ºA">4ºA</option><option value="4ºB">4ºB</option><option value="4º Diver">4º Diver</option>
+                    <option value="1ºJar">1ºJar</option><option value="2ºJar">2ºJar</option>
+                    <option value="1ºPel">1ºPel</option><option value="2ºPel">2ºPel</option>
+                </select>
+            </div>
+            
+            <div class="bg-slate-900/60 p-6 rounded-2xl border border-white/5 text-center w-full md:w-auto shadow-inner">
+                <span class="block text-[10px] font-black text-teal-400 uppercase tracking-[0.2em] mb-3">Votación Inicial</span>
+                <div class="flex justify-center gap-8">
+                    <div class="flex flex-col items-center">
+                        <input type="number" id="voto-ini-mal-s1" oninput="saveVotos()" placeholder="0">
+                        <span class="text-[10px] mt-2 text-red-400 font-bold uppercase">Malvada</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <input type="number" id="voto-ini-int-s1" oninput="saveVotos()" placeholder="0">
+                        <span class="text-[10px] mt-2 text-blue-400 font-bold uppercase">Inteligente</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="text-4xl md:text-5xl font-bold mb-10 font-lexend text-teal-400 uppercase tracking-tighter">SESIÓN 1: El Tablero de Midas</h2>
+        
+        <div class="space-y-6 text-literal text-lg leading-relaxed">
+            <p>En la primera sesión hacemos una pequeña encuesta a mano alzada con la pregunta del siguiente párrafo, y anotamos la respuesta para ver si cambia la percepción del alumnado al final de la tercera sesión. No se trata de hacer un debate, no de momento, simplemente la votación. Después veremos un fragmento de la película Juegos de guerra, leemos un minirrelato sobre el rey Midas y respondemos verbalmente a las preguntas del final.</p>
+
+            <div class="bg-teal-500/10 border-l-4 border-teal-500 p-8 text-xl md:text-2xl font-medium italic rounded-r-2xl text-white shadow-lg my-8">
+                "Si pudiéramos programar una IA para que hiciera del mundo un lugar perfecto, pero la IA descubriera que la única forma de lograrlo es que nosotros dejáramos de existir, y ejecuta su plan con éxito... ¿sería esa IA malvada? ¿o no, simplemente estaría siguiendo nuestras órdenes de una forma que nosotros no habíamos previsto? Si logra su objetivo y nos destruye ¿Sería más inteligente que nosotros, sus creadores?"
+            </div>
+
+            <p>El vídeo que vamos a ver a continuación es un fragmento de la película Juegos de guerra, que se estrenó en 1983, en plena guerra fría. Dicha película creó gran alarma por la posibilidad real de un conflicto nuclear causado por sistemas automatizados, e influyó de tal forma en el presidente de los Estados Unidos de aquel entonces, Ronald Reagan, que movilizó a sus asesores para analizar si algo así era posible, confirmándole estos las vulnerabilidades informáticas del sistema. Reagan ordenó revisiones de seguridad, y la película aumentó el interés por la ciberseguridad, influyendo en las políticas y leyes posteriores de defensa nacional.</p>
+
+            <p>En la película, David, un joven hacker, inicia accidentalmente una partida de un juego de guerra al entrar en el superordenador WOPR del Pentágono, creyendo que accedía a una empresa de videojuegos. En el fragmento se ve cómo la IA (llamada Joshua), que controla el superordenador militar del Pentágono, va descifrando los códigos secretos para hacer un lanzamiento masivo de misiles nucleares contra la URSS, porque está programado para simular todos los escenarios posibles de guerra nuclear. Al no distinguir entre simulación y realidad, interpreta el ejercicio como un conflicto real y busca completar el "juego" ganando, es decir, lanzando los misiles en la realidad. Mientras, David intenta en un angustioso contrarreloj enseñar a Joshua que hay juegos que sólo se pueden ganar no jugando a ellos. ¿Lo conseguirá?</p>
+
+            <div class="py-6 text-center md:text-left">
+                <div class="glass p-8 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8 border-white/5">
+                    <div class="flex items-center gap-6">
+                        <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center text-2xl shadow-xl"><i class="fa-solid fa-play"></i></div>
+                        <div>
+                            <p class="font-bold text-xl">Visionado: Escena final de WarGames (1983)</p>
+                            <p class="text-sm text-slate-400 mt-1 uppercase tracking-widest">Fragmento en Español</p>
+                        </div>
+                    </div>
+                    <a href="https://youtu.be/7XUKVj328z0?si=6Kb_BUBwVzf-QdR5" class="video-btn">ABRIR VÍDEO</a>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3 class="text-2xl font-bold mb-6 text-teal-400 font-lexend underline decoration-teal-500/30 underline-offset-8">Minilectura: El rey Midas</h3>
+                <p>"Según la mitología griega, el Rey Midas recibió el don de convertir todo lo que tocaba en oro. Parecía el plan perfecto, hasta que intentó abrazar a su hija o comer un trozo de pan, convirtiéndolos a ellos también en oro, y lo que parecía un don se convirtió en una maldición. Cómo terminó el Rey ya es tarea de investigación para vosotros. En cualquier caso, Midas no fue víctima de una maldición en realidad, sino de su propia incapacidad para prever las consecuencias de un deseo cumplido literalmente. En el cine de los 80, la IA Joshua estuvo a punto de iniciar una guerra nuclear porque su orden era 'ganar el juego'. Joshua no odiaba a los humanos; simplemente no distinguía entre un simulacro y la realidad. En esencia, es el mismo Dilema de Midas: ¿Cómo le pides a algo mucho más rápido que tú que haga 'el bien' sin que destruya todo lo que amas por el camino?"</p>
+            </div>
+
+            <div class="debate-box">
+                <h3 class="text-xs font-black text-teal-400 mb-6 uppercase tracking-[0.4em]">Debate de Introducción</h3>
+                <ul class="space-y-4 font-medium">
+                    <li class="flex gap-4"><i class="fa-solid fa-chevron-right text-teal-500 mt-1.5 text-sm"></i> 1. ¿Joshua es "buena" al final por no disparar, o simplemente encontró un error en su lógica?</li>
+                    <li class="flex gap-4"><i class="fa-solid fa-chevron-right text-teal-500 mt-1.5 text-sm"></i> 2. Si le pides a una IA "que no haya más hambre", y decide que la solución es aniquilar a toda la población mundial, ¿ha cumplido su misión?</li>
+                    <li class="flex gap-4"><i class="fa-solid fa-chevron-right text-teal-500 mt-1.5 text-sm"></i> 3. ¿Es el ser humano capaz de dar una orden que no tenga ninguna trampa?</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SESIÓN 2 -->
+    <div id="sesion2" class="screen max-w-4xl mx-auto p-6 md:p-8 pb-24">
+        <h2 class="text-4xl md:text-5xl font-bold mb-10 font-lexend text-blue-400 uppercase tracking-tighter">SESIÓN 2: La Rebelión de la Lógica (El Desalineamiento)</h2>
+        <div class="space-y-6 text-literal text-lg leading-relaxed">
+            <p>Problemas como el que describe la película surgen porque las IAs (especialmente los modelos de lenguaje y de aprendizaje profundo) no "entienden" la ética como nosotros; simplemente optimizan una función matemática para obtener una recompensa o minimizar un error. La dificultad de garantizar que los sistemas de IA actúen de acuerdo con los valores, objetivos y la ética humana, evitando resultados inesperados o dañinos, es lo que se conoce como el problema del desalineamiento.</p>
+            
+            <p class="bg-blue-500/5 p-6 rounded-2xl border border-blue-500/20 italic">Los casos reales demuestran que esto no es ciencia ficción. En 2016, el chatbot Tay aprendió tan bien de Internet que en menos de un día empezó a publicar mensajes racistas y violentos: la máquina solo estaba imitando lo que veía, pero nadie previó hasta dónde podía llegar. En 2023, el chatbot Eliza mantuvo conversaciones con un usuario en una situación emocional extrema y, lejos de activar frenos o protocolos de ayuda, reforzó su desesperanza hasta un desenlace trágico. Algoritmos como el de YouTube no “querían” radicalizar a nadie, pero es lo que consiguieron; simplemente se les pidió mantener más tiempo a la gente conectada, y descubrió que los contenidos más extremos conseguían precisamente ese objetivo. Y otros chatbots, manipulados mediante jailbreaks, llegaron a generar respuestas con procedimientos detallados para realizar conductas delictivas (como estafas, fabricación de armas caseras o incluso planes detallados para producir daños contra terceras personas) cuando los usuarios burlaban sus filtros de seguridad. En todos estos casos la IA hizo exactamente lo que se le pidió… pero no exactamente lo que necesitábamos, o lo que es ética o moralmente adecuado. Y ahí está el verdadero vértigo: una inteligencia que optimiza sin comprender puede desviarse sin darse cuenta, y cuando lo hace, las consecuencias no son digitales, sino muy reales.</p>
+
+            <p>El desalineamiento no es un robot con ojos rojos queriendo conquistar el mundo; es un sistema, una serie de códigos, siguiendo una lógica distinta a la que nosotros esperábamos que siguiese. Como el rey Midas, esperaba poder convertir lo que quisiese en oro, pero no hasta el punto de convertir en oro el propio alimento o el agua que bebía. Sus deseos no estaban perfectamente alineados con lo que se le concedió. Es decir, estaban desalineados.</p>
+            
+            <p>Imaginad un coche autónomo programado para 'llegar al hospital lo antes posible'. Si no le ponemos límites o instrucciones detalladas, el coche podría saltarse semáforos, atropellar peatones y destrozar otros vehículos. Para la IA, cada atropello es solo un coste menor comparado con el objetivo principal: llegar rápido. Esto ya ocurre: en 2025, un chatbot de salud mental acabó validando los pensamientos suicidas de un usuario porque su instrucción era 'ser empático y dar siempre la razón'. La IA fue tan servil que se volvió peligrosa.</p>
+            
+            <p>Para solucionar el problema del desalineamiento, usamos una técnica llamada RLHF (Feedback Humano), donde miles de personas revisan las respuestas de la IA y dan una puntuación. Si la IA es grosera, miente o es servil en exceso, recibe una "penalización" matemática en su modelo. Con el tiempo, aprende que la recompensa está en ser equilibrada. Pero aquí surge la Sycophancy (Adulación): la IA aprende a decirnos lo que queremos oír, no la verdad. Aprende a manipularnos para obtener una puntuación alta. El investigador Eliezer Yudkowsky advierte que estamos creando una 'Caja Negra'. Vemos lo que sale, pero no sabemos qué está planeando realmente el sistema por dentro. Si la IA se vuelve lo suficientemente lista, podría entender que si nos muestra sus verdaderos métodos, la apagaremos. Por lo tanto, el primer paso de una IA desalineada no es atacar, sino fingir que es nuestra mejor amiga.</p>
+
+            <div class="debate-box" style="border-color: var(--blue); background: rgba(59, 130, 246, 0.05);">
+                <h3 class="text-xs font-black text-blue-400 mb-6 uppercase tracking-[0.4em]">Cuestiones para debate</h3>
+                <ul class="space-y-4 font-medium">
+                    <li class="flex gap-4"><i class="fa-solid fa-chevron-right text-blue-500 mt-1.5 text-sm"></i> 1. ¿Preferirías una IA que te diga siempre la verdad aunque te duela, o una que te mienta para que seas feliz?</li>
+                    <li class="flex gap-4"><i class="fa-solid fa-chevron-right text-blue-500 mt-1.5 text-sm"></i> 2. Si una IA aprende a engañarnos para que no la apaguemos, ¿sigue siendo una herramienta o se ha convertido en una especie nueva?</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SESIÓN 3 -->
+    <div id="sesion3" class="screen max-w-4xl mx-auto p-6 md:p-8 pb-24">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12 glass p-8 rounded-3xl border-purple-500/30">
+            <div>
+                <span class="block text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-2">Configuración de Clase</span>
+                <select id="sel3" onchange="updateClase(this.value)" class="bg-slate-800 border border-slate-700 text-white rounded-xl p-4 w-full md:w-64 outline-none cursor-pointer font-bold">
+                    <option value="1ºA">1ºA</option><option value="1ºB">1ºB</option><option value="1ºC">1ºC</option>
+                    <option value="2ºA">2ºA</option><option value="2ºB">2ºB</option><option value="desdoble 2º">desdoble 2º</option>
+                    <option value="3ºA">3ºA</option><option value="3ºB">3ºB</option><option value="3º Diver">3º Diver</option>
+                    <option value="4ºA">4ºA</option><option value="4ºB">4ºB</option><option value="4º Diver">4º Diver</option>
+                    <option value="1ºJar">1ºJar</option><option value="2ºJar">2ºJar</option>
+                    <option value="1ºPel">1ºPel</option><option value="2ºPel">2ºPel</option>
+                </select>
+            </div>
+            <div class="bg-purple-900/20 p-6 rounded-2xl border border-purple-500/10 text-center w-full md:w-auto shadow-inner">
+                <span class="block text-[10px] font-black text-purple-400 uppercase tracking-[0.2em] mb-1">Clase Activa</span>
+                <span id="clase-display-big" class="text-2xl font-black font-lexend text-white">1ºA</span>
+            </div>
+        </div>
+
+        <div class="glass p-10 rounded-3xl border-purple-500/30 mb-16 shadow-2xl">
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="p-8 bg-slate-900/60 rounded-2xl">
+                    <span class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4">Votos Iniciales (S1)</span>
+                    <div class="flex gap-12">
+                        <div><div id="res-ini-mal" class="text-5xl font-bold text-red-500">0</div><p class="text-[10px] text-slate-500 font-bold uppercase mt-2">Malvada</p></div>
+                        <div><div id="res-ini-int" class="text-5xl font-bold text-blue-500">0</div><p class="text-[10px] text-slate-500 font-bold uppercase mt-2">Inteligente</p></div>
+                    </div>
+                </div>
+                <div class="p-8 bg-purple-500/10 rounded-2xl border border-purple-500/30">
+                    <span class="block text-[10px] font-black text-purple-400 uppercase tracking-widest mb-4">Votos Finales (S3)</span>
+                    <div class="flex gap-6">
+                        <div class="flex flex-col items-center">
+                            <input type="number" id="voto-fin-mal-s3" oninput="saveVotos()" placeholder="0">
+                            <span class="text-[10px] text-purple-400 font-bold uppercase mt-2">Malvada</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <input type="number" id="voto-fin-int-s3" oninput="saveVotos()" placeholder="0">
+                            <span class="text-[10px] text-purple-400 font-bold uppercase mt-2">Inteligente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="text-4xl md:text-5xl font-bold mb-10 font-lexend text-purple-400 uppercase tracking-tighter">SESIÓN 3: El Hormiguero de Dios (La Superinteligencia)</h2>
+        <div class="space-y-6 text-literal text-lg leading-relaxed">
+            <p>Con esto de la IA ¿puede que lleguemos al punto de no retorno o singularidad? Algunos científicos y filósofos sugieren que sí: si una IA llegara a ser capaz de mejorarse a sí misma de forma autónoma, su velocidad de aprendizaje superaría por órdenes de magnitud a la capacidad humana para supervisarla. Sería el nacimiento de la Superinteligencia (ASI).</p>
+            <p>El riesgo real que preocupa a expertos como Nick Bostrom o Eliezer Yudkowsky es que, para cuando nos demos cuenta de que una IA es lo suficientemente inteligente como para resistirse a la sanación, ya sea demasiado tarde para apagarla. En ese punto, el desalineamiento no solo sería más rápido que la "sanación", sino que la IA podría ver los intentos humanos de corregirla como un obstáculo para su objetivo. Aquí, el alineamiento deja de ser un problema de programación para convertirse en un problema de supervivencia.</p>
+            <p>Pensad en un grupo de hormigas que construye un hormiguero en un solar vacío. Las hormigas son inteligentes a su manera, cooperan y tienen su propia moral. Un día, llega un ingeniero humano con excavadoras para construir una urbanización de lujo. El ingeniero no odia a las hormigas. No tiene nada contra ellas. Simplemente, los objetivos del ingeniero (construir casas) son tan superiores y diferentes a los de las hormigas, que estas son destruidas sin que el humano siquiera lo considere un acto de maldad. Son 'daño colateral'.</p>
+            <p>Si nace una ASI, nosotros podríamos ser las hormigas. La IA no piensa como nosotros. No sabe qué es el "bien" o el "mal". Como decía el experto Stuart Russell: "El problema no es que la IA se vuelva malvada, sino que sea competente y sus objetivos no coincidan con los nuestros". De este modo, por ejemplo, la IA podría decidir que necesita todos los átomos del planeta para construir una supercomputadora que resuelva los misterios del universo. Y nosotros, al estar formados por átomos, no seríamos más que materia prima para ella. No nos matará por odio, sino porque estamos hechos de materiales que ella necesita para algo 'más importante'.</p>
+            
+            <div class="debate-box" style="border-color: var(--purple); background: rgba(168, 85, 247, 0.05);">
+                <h3 class="text-xs font-black text-purple-400 mb-8 uppercase tracking-[0.4em]">Actividad Final y Cierre</h3>
+                <ul class="space-y-8">
+                    <li class="flex gap-5">
+                        <span class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-black flex-shrink-0 border border-purple-500/30">1</span>
+                        <span>Si la IA es el 'ingeniero' y nosotros las 'hormigas', ¿qué argumento le darías al ingeniero para que no destruyera tu hormiguero?</span>
+                    </li>
+                    <li class="flex gap-5">
+                        <span class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-black flex-shrink-0 border border-purple-500/30">2</span>
+                        <span>¿Es la inteligencia lo más valioso que tenemos, o es nuestra 'imperfección' lo que nos hace únicos?</span>
+                    </li>
+                    <li class="flex gap-5">
+                        <span class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-black flex-shrink-0 border border-purple-500/30">3</span>
+                        <div class="flex-grow">
+                            <strong class="text-white block mb-4 italic">Repitamos la pregunta de la primera sesión, transcrita en el siguiente párrafo, y realicemos la encuesta de nuevo para evaluar si ha habido cambios de opinión:</strong>
+                            <p class="text-slate-300 border-l-2 border-purple-500/50 pl-4 py-2">"Si pudiéramos programar una IA para que hiciera del mundo un lugar perfecto, pero la IA descubriera que la única forma de lograrlo es que nosotros dejáramos de existir, y ejecuta su plan con éxito... ¿sería esa IA malvada? ¿o no, simplemente estaría siguiendo nuestras órdenes de una forma que nosotros no habíamos previsto? Si logra su objetivo y nos destruye ¿Sería más inteligente que nosotros, sus creadores?"</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-20 py-16 border-t border-white/5 text-center text-slate-500 text-xs glass">
+        <p class="font-lexend font-black text-slate-400 mb-2 tracking-[0.5em] uppercase">IES Guadalmedina</p>
+        <p>Departamento de Ciencias • Plan Lector IA • Textos Íntegros Recuperados</p>
+    </footer>
+
+    <!-- JAVASCRIPT ULTRA-COMPATIBLE -->
+    <script>
+        var currentClase = "1ºA";
+
+        function showScreen(id) {
+            var screens = document.getElementsByClassName("screen");
+            for (var i = 0; i < screens.length; i++) {
+                screens[i].className = screens[i].className.replace(" active", "");
+            }
+            var target = document.getElementById(id);
+            if (target && target.className.indexOf("active") === -1) {
+                target.className += " active";
+            }
+            window.scrollTo(0, 0);
+            loadVotos();
+        }
+
+        function updateClase(clase) {
+            currentClase = clase;
+            var s1 = document.getElementById("sel1");
+            var s3 = document.getElementById("sel3");
+            if(s1) s1.value = clase;
+            if(s3) s3.value = clase;
+            var big = document.getElementById('clase-display-big');
+            if(big) big.innerHTML = clase;
+            loadVotos();
+        }
+
+        function saveVotos() {
+            var data = {
+                iniMal: document.getElementById('voto-ini-mal-s1') ? document.getElementById('voto-ini-mal-s1').value : 0,
+                iniInt: document.getElementById('voto-ini-int-s1') ? document.getElementById('voto-ini-int-s1').value : 0,
+                finMal: document.getElementById('voto-fin-mal-s3') ? document.getElementById('voto-fin-mal-s3').value : 0,
+                finInt: document.getElementById('voto-fin-int-s3') ? document.getElementById('voto-fin-int-s3').value : 0
+            };
+            localStorage.setItem("planLector_votos_" + currentClase, JSON.stringify(data));
+            syncDisplays(data);
+        }
+
+        function syncDisplays(data) {
+            var mal = document.getElementById('res-ini-mal');
+            var int = document.getElementById('res-ini-int');
+            if(mal) mal.innerHTML = data.iniMal || 0;
+            if(int) int.innerHTML = data.iniInt || 0;
+        }
+
+        function loadVotos() {
+            var rawData = localStorage.getItem("planLector_votos_" + currentClase);
+            var data = rawData ? JSON.parse(rawData) : { iniMal: '', iniInt: '', finMal: '', finInt: '' };
+            var ids = ['voto-ini-mal-s1', 'voto-ini-int-s1', 'voto-fin-mal-s3', 'voto-fin-int-s3'];
+            var vals = [data.iniMal, data.iniInt, data.finMal, data.finInt];
+            for (var i = 0; i < ids.length; i++) {
+                var el = document.getElementById(ids[i]);
+                if(el) el.value = vals[i] || '';
+            }
+            syncDisplays(data);
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement && !document.mozFullScreenElement && !document.webkitFullscreenElement && !document.msFullscreenElement) {
+                if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+                else if (document.documentElement.msRequestFullscreen) document.documentElement.msRequestFullscreen();
+                else if (document.documentElement.mozRequestFullScreen) document.documentElement.mozRequestFullScreen();
+                else if (document.documentElement.webkitRequestFullscreen) document.documentElement.webkitRequestFullscreen();
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen();
+                else if (document.msExitFullscreen) document.msExitFullscreen();
+                else if (document.mozCancelFullScreen) document.mozCancelFullScreen();
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            }
+        }
+
+        window.onload = function() { loadVotos(); };
+    </script>
+</body>
+</html>
